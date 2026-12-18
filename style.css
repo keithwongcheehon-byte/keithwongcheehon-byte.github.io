@@ -1,0 +1,112 @@
+/* ============================================================
+   style.css: how the page looks
+   Colours and fonts are set once here (--name) and reused below,
+   so changing one line changes it everywhere.
+   ============================================================ */
+:root {
+  --paper: #FFFFFF;     /* page background */
+  --ink: #16191D;       /* headings and main text */
+  --soft: #4E5762;      /* secondary text (dates, subtitles) */
+  --rule: #E2E5E9;      /* thin dividing lines */
+  --blue: #1F5F8B;      /* the one accent colour, same blue as the CV */
+  --navy: #0F2A3D;      /* footer, same navy as the LinkedIn banner */
+  --head: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.15; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- Top bar: plain, with a thin line underneath ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 5; background: var(--paper);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px;
+  max-width: 1120px; margin: 0 auto; padding: 16px 24px; border-bottom: 1px solid var(--rule);
+}
+.name { font-family: var(--head); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.bar nav a { color: var(--soft); text-decoration: none; font-size: 15px; padding: 8px 0; }
+.bar nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Main column ---------- */
+main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- First screen ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 56px; align-items: center; padding: 72px 0 80px;
+}
+.hero h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.04; }
+.role { font-size: clamp(19px, 2.1vw, 22px); line-height: 1.5; margin: 22px 0 14px; max-width: 32em; }
+.avail { color: var(--soft); margin: 0 0 28px; max-width: 36em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px;
+  font-weight: 600; font-size: 16px; text-decoration: none;
+}
+.btn:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.links { color: var(--soft); font-size: 15px; margin: 18px 0 0; overflow-wrap: anywhere; }
+.photo { width: 100%; height: auto; border-radius: 4px; display: block; }
+
+/* ---------- Sections below the first screen ---------- */
+.block { border-top: 1px solid var(--rule); padding: 64px 0; }
+.block h2 { font-size: clamp(28px, 3.4vw, 36px); margin-bottom: 28px; }
+.block h2.later { margin-top: 56px; }
+.intro { margin: -12px 0 24px; color: var(--soft); max-width: 40em; }
+
+/* Experience / education / project rows: date or tech on the left, details on the right */
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 32px; padding: 0 0 32px; }
+.row + .row { border-top: 1px solid var(--rule); padding-top: 28px; }
+.date { margin: 3px 0 0; color: var(--soft); font-size: 15px; }
+.row h3 { font-size: 20px; font-weight: 600; }
+.sub { margin: 4px 0 10px; color: var(--soft); font-size: 15px; }
+.row p { margin-top: 6px; margin-bottom: 0; max-width: 46em; }
+.row ul { margin: 8px 0 0; padding-left: 20px; max-width: 46em; }
+.row li + li { margin-top: 6px; }
+
+/* Video */
+video { display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
+
+/* Skills: four plain columns */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 40px; }
+.skills h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.skills p { margin: 0; color: var(--soft); }
+
+/* ---------- Footer ---------- */
+footer { background: var(--navy); color: #DCE4EB; }
+.foot { max-width: 1120px; margin: 0 auto; padding: 64px 24px 72px; }
+footer h2 { color: #FFFFFF; font-size: clamp(28px, 3.4vw, 36px); margin-bottom: 14px; }
+footer a { color: #FFFFFF; }
+footer a:hover { color: #9FD3E6; }
+.mail { font-family: var(--head); font-size: clamp(22px, 3vw, 30px); font-weight: 600; margin: 18px 0; overflow-wrap: anywhere; }
+footer .links { color: #B8C6D3; }
+
+/* ---------- The one animation: the first screen settles in when the page opens ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero h1, .role, .avail, .actions, .links, .photo { animation: rise 0.7s ease-out both; }
+.role { animation-delay: 0.08s; }
+.avail { animation-delay: 0.16s; }
+.actions, .hero .links { animation-delay: 0.24s; }
+.photo { animation-delay: 0.12s; }
+
+/* People who turn on "reduce motion" on their device get no animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Phones and narrow windows ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 56px; }
+  .photo { order: -1; width: min(60%, 260px); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .block { padding: 48px 0; }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wong Chee Hon (Keith)</title>
+  <meta name="claude:search" content="A one-page personal website for a computer science student, similar to an online CV or portfolio. Visitors read a short introduction, scan work experience, education, projects and skills, watch a two-minute video introduction, and find an email address and CV download. Clean white layout with a large portrait photo and a dark footer.">
+  <meta name="description" content="Wong Chee Hon (Keith): Computer Science (AI) student at APU. Software testing, IT support and small automation tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="bar">
+    <a class="name" href="#top">Wong Chee Hon</a>
+    <nav>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#video">Video</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== First screen: who I am, what I do, how to reach me ===== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Wong Chee Hon (Keith)</h1>
+        <p class="role">Computer Science (AI) student at Asia Pacific University. I test software, help people with their IT problems, and use AI tools to cut down repetitive work.</p>
+        <p class="avail">Available for a 16-week, on-site internship from 4 January to 23 April 2027, in Kuala Lumpur or Selangor.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:keithwongcheehon@gmail.com">Email me</a>
+          <a class="btn ghost" href="Wong_Chee_Hon_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        </div>
+        <p class="links">
+          keithwongcheehon@gmail.com ·
+          <a href="https://www.linkedin.com/in/wong-cheehon/" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://github.com/keithwongcheehon-byte" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+      <img class="photo" src="photo.jpg" alt="Portrait of Wong Chee Hon" width="480" height="600">
+    </section>
+
+    <!-- ===== Experience and education: dates on the left, details on the right ===== -->
+    <section class="block" id="experience">
+      <h2>Experience</h2>
+      <div class="row">
+        <p class="date">Oct 2025 – Jan 2026</p>
+        <div>
+          <h3>Buyback &amp; Trade-In (BBTI) Intern, CompAsia</h3>
+          <p class="sub">Petaling Jaya · Supporting trade-in campaigns for regional markets</p>
+          <ul>
+            <li>Tested new APIs and partner websites before launch (User Acceptance Testing), and wrote bug reports with steps to reproduce and expected vs. actual results.</li>
+            <li>Checked voucher rules, product templates and store records against campaign documents, catching duplicates and formatting errors that distorted dashboard reports.</li>
+            <li>Wrote step-by-step guides that helped frontline and operations staff use new systems.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <p class="date">Dec 2022 – Jun 2024</p>
+        <div>
+          <h3>Tuition Centre Administrator, TopTalent Tuition Centre</h3>
+          <p class="sub">Full-time, then part-time while studying</p>
+          <p>Handled enquiries from parents and students, timetables and invoices, organised learning materials and helped students with homework.</p>
+        </div>
+      </div>
+
+      <h2 class="later">Education</h2>
+      <div class="row">
+        <p class="date">Feb 2026 – 2028</p>
+        <div>
+          <h3>Bachelor of Computer Science (Hons) (Artificial Intelligence)</h3>
+          <p class="sub">Asia Pacific University of Technology &amp; Innovation (APU), Kuala Lumpur</p>
+        </div>
+      </div>
+      <div class="row">
+        <p class="date">Sep 2023 – Jan 2026</p>
+        <div>
+          <h3>Diploma in ICT (Software Engineering)</h3>
+          <p class="sub">Asia Pacific University of Technology &amp; Innovation (APU), Kuala Lumpur</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects: what each one is and what it taught me ===== -->
+    <section class="block" id="projects">
+      <h2>Projects</h2>
+      <div class="row">
+        <p class="date">Java</p>
+        <div>
+          <h3>Airport Simulation System</h3>
+          <p>A simulation of aircraft, a runway and ground services running at the same time. The hard part was letting many threads share the same resources safely without clashing.</p>
+        </div>
+      </div>
+      <div class="row">
+        <p class="date">Data structures</p>
+        <div>
+          <h3>Smart Campus Parcel System</h3>
+          <p>Parcel handling for a campus mailroom, built on queues, priority queues, stacks and a binary search tree, choosing each structure for the job it does best.</p>
+        </div>
+      </div>
+      <div class="row">
+        <p class="date">x86 Assembly (NASM)</p>
+        <div>
+          <h3>Retail Point-of-Sale System</h3>
+          <p>A terminal shop system with a cart, stock management, restocking and sales summaries, written without any high-level language.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Video introduction ===== -->
+    <section class="block" id="video">
+      <h2>Video introduction</h2>
+      <p class="intro">Two minutes on my studies, my CompAsia internship and the kind of work I want to do next.</p>
+      <video controls preload="none" poster="intro-poster.jpg" playsinline>
+        <source src="intro-video.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+    </section>
+
+    <!-- ===== Skills: four plain lists ===== -->
+    <section class="block" id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>IT support</h3>
+          <p>Windows troubleshooting, software setup, office equipment, networking and system administration basics</p>
+        </div>
+        <div>
+          <h3>Programming</h3>
+          <p>Python, Java, C++, C#, x86 Assembly, HTML, CSS, JavaScript</p>
+        </div>
+        <div>
+          <h3>Testing and data</h3>
+          <p>User Acceptance Testing, API testing, bug reports, data validation, Microsoft Excel</p>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <p>English, Mandarin, Bahasa Melayu, Cantonese</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Contact ===== -->
+  <footer id="contact">
+    <div class="foot">
+      <h2>Contact</h2>
+      <p>The quickest way to reach me is by email.</p>
+      <p class="mail"><a href="mailto:keithwongcheehon@gmail.com">keithwongcheehon@gmail.com</a></p>
+      <p class="links">
+        <a href="https://www.linkedin.com/in/wong-cheehon/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/keithwongcheehon-byte" target="_blank" rel="noopener">GitHub</a> ·
+        Kajang, Selangor, Malaysia
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
